@@ -1,0 +1,7 @@
+create lambda_function
+create s3 bucket then go to properties for event trigger
+create layer in lambda_function > upload textract-trp-layer.zip
+Then > go to function add the layer choose python 11 env 
+upload lambda_function.zip to lambda_function
+go to configuration > timeout 1 minute, deploy the code
+upload file from UploadOnS3EventTrigger > folder

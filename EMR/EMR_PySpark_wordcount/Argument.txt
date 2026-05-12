@@ -1,0 +1,18 @@
+command-runner.jar
+
+spark-submit s3://elasticmapreduceserverless/code/word_count.py s3://elasticmapreduceserverless/data/EnglishQuran.txt s3://elasticmapreduceserverless/output/
+
+
+aws emr create-cluster \
+ --name "WordCountJob" \
+ --release-label "emr-7.12.0" \
+ --service-role "arn:aws:iam::015337708931:role/service-role/AmazonEMR-ServiceRole-20260315T141000" \
+ --unhealthy-node-replacement \
+ --ec2-attributes '{"InstanceProfile":"AmazonEMR-InstanceProfile-20260315T140943","EmrManagedMasterSecurityGroup":"sg-0bd0fa79b4c556928","EmrManagedSlaveSecurityGroup":"sg-025bfd935d48bf3a6","KeyName":"key","AdditionalMasterSecurityGroups":["sg-0bc8dc68e18861bda"],"AdditionalSlaveSecurityGroups":["sg-0bc8dc68e18861bda"],"SubnetIds":["subnet-0737776ea112b2a39"]}' \
+ --tags 'for-use-with-amazon-emr-managed-policies=true' \
+ --applications Name=Hadoop Name=Spark \
+ --instance-groups '[{"InstanceCount":1,"InstanceGroupType":"TASK","Name":"Task - 1","InstanceType":"c5.xlarge","EbsConfiguration":{"EbsBlockDeviceConfigs":[{"VolumeSpecification":{"VolumeType":"gp2","SizeInGB":32},"VolumesPerInstance":2}]}},{"InstanceCount":1,"InstanceGroupType":"CORE","Name":"Core","InstanceType":"c5.xlarge","EbsConfiguration":{"EbsBlockDeviceConfigs":[{"VolumeSpecification":{"VolumeType":"gp2","SizeInGB":32},"VolumesPerInstance":2}]}},{"InstanceCount":1,"InstanceGroupType":"MASTER","Name":"Primary","InstanceType":"c5.xlarge","EbsConfiguration":{"EbsBlockDeviceConfigs":[{"VolumeSpecification":{"VolumeType":"gp2","SizeInGB":32},"VolumesPerInstance":2}]}}]' \
+ --steps '[{"Name":"WordCount","ActionOnFailure":"CONTINUE","Jar":"command-runner.jar","Properties":"","Args":["spark-submit","--deploy-mode","client","s3://elasticmapreduceserverless/code/word_count.py","spark-submit","s3://elasticmapreduceserverless/data/EnglishQuran.txt","s3://elasticmapreduceserverless/output/"],"Type":"CUSTOM_JAR"}]' \
+ --scale-down-behavior "TERMINATE_AT_TASK_COMPLETION" \
+ --auto-termination-policy '{"IdleTimeout":3600}' \
+ --region "eu-north-1"

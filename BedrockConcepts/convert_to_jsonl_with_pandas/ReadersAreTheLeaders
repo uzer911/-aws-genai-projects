@@ -1,0 +1,2 @@
+For AI model fine-tuning, JSONL is the industry standard because it allows training servers to stream massive amounts of data line-by-line without running out of memory
+The specific structure of your JSONL file must match the "Schema" required by the model provider you are using.

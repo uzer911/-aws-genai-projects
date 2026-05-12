@@ -1,0 +1,23 @@
+{
+    "Records": [
+        {
+            "eventVersion": "2.1",
+            "eventSource": "aws:s3",
+            "awsRegion": "eu-central-1",
+            "eventTime": "2026-05-12T14:30:00.000Z",
+            "eventName": "ObjectCreated:Put",
+            "s3": {
+                "s3SchemaVersion": "1.0",
+                "configurationId": "InvoiceProcessorTriggerPNG",
+                "bucket": {
+                    "name": "invoice-uploads-347152105990",
+                    "arn": "arn:aws:s3:::invoice-uploads-347152105990"
+                },
+                "object": {
+                    "key": "invoice_3.png",
+                    "size": 370196
+                }
+            }
+        }
+    ]
+}

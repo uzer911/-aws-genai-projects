@@ -1,0 +1,45 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs & temp
+*.log
+*.tmp
+.cache/
+
+# AWS / tooling (optional local artifacts)
+.aws-sam/
+
+# RTF and DOC files (usually not needed in repos)
+*.rtf
+*.doc
+*.docx
+
+# Large files are now handled by Git LFS (see .gitattributes)

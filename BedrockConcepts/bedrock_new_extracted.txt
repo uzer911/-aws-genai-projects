@@ -1,0 +1,180 @@
+Amazon Bedrock
+Concepts & Architecture
+
+AWS Generative AI · Foundation Models · RAG · Agents · Security
+
+Key Highlights
+✓
+Unified API access to foundation models from Anthropic, Meta, Stability AI, Cohere, AI21
+
+Labs & Amazon
+✓
+Fine-tuning and RAG without managing infrastructure
+✓
+Built-in responsible AI: content filtering, guardrails, model evaluation
+✓
+Serverless, pay-as-you-go — no capacity planning needed
+✓
+Enterprise security via IAM, KMS, PrivateLink, VPC endpoints, CloudTrail
+
+1 · What Is Amazon Bedrock?
+Amazon Bedrock is a fully managed service from AWS that provides access to
+Foundation Models (FMs) from leading AI providers through a single, unified API. It
+empowers you to build and scale generative AI applications without managing underlying
+infrastructure or developing your own large language models (LLMs).
+■ Data Privacy Guarantee: Your data is never used to train the underlying models. All
+processing stays within your AWS account boundaries.
+
+Unlike other AWS ML services that require extensive expertise, Bedrock provides a
+straightforward implementation path. It integrates seamlessly with AWS services and
+
+includes built-in tools for responsible AI use — content filtering, model evaluation, and
+customizable guardrails.
+
+2 · Core Functionality
+2.1 Amazon Nova & Third-Party Models
+Amazon Bedrock offers the Amazon Nova model family — a suite developed by AWS
+covering text, image, and multimodal tasks. Alongside Nova, Bedrock provides access to
+models from Anthropic (Claude), AI21 Labs, Cohere, Meta, and Stability AI — all
+through a single, standardised API.
+
+2.2 Model Customisation
+Bedrock supports two primary customisation strategies:
+• Fine-Tuning — Adjust model parameters using your own labelled data to improve
+accuracy on domain-specific tasks (terminology, style, knowledge).
+• Retrieval-Augmented Generation (RAG) — Connect models to your proprietary
+knowledge bases at inference time, without retraining. Ideal for keeping responses
+current and grounded in your data.
+
+2.3 Agents Framework
+Bedrock Agents are AI-powered assistants that combine foundation models with custom
+actions and knowledge bases. They can interpret requests, access data sources, run
+predefined functions, and maintain conversation context.
+■ Example: A customer-service agent for an e-commerce platform accesses the product
+catalog, processes returns, tracks shipments, and answers policy questions — all through
+integrated backend systems.
+
+2.4 Bedrock Flows
+Flows are visual, no-code tools for orchestrating complex AI workflows. Users design
+multi-step processes (drag-and-drop) combining models, knowledge bases, and custom
+logic — without extensive coding experience.
+
+3 · Technical Concepts
+Foundation Models (FMs)
+
+Large-scale AI models trained on vast data, adaptable to many tasks. Unlike traditional ML
+models built for one task, FMs learn general patterns applicable across domains. Bedrock
+supports three modalities: Text, Image, and Embeddings.
+Tokens
+Basic units that FMs process — pieces of text like words or sub-words. Each model has a
+token limit (combined input + output). Token count directly affects cost and context
+window constraints.
+Prompt Engineering
+The art of crafting effective instructions for FMs. Techniques include providing examples
+(few-shot), specifying output formats, and decomposing complex tasks. Good prompts are
+critical for production-quality results.
+Inference Parameters
+Temperature — controls randomness (lower = more deterministic). Top-p — limits token
+selection to high-probability options. Max Tokens — constrains response length. Tune
+these to balance creativity vs. predictability.
+RAG (Retrieval-Augmented Generation)
+Enhances FM outputs with information from external knowledge bases at inference time —
+no retraining required. Flow: user query → retrieve relevant chunks → inject into FM
+context → generate grounded response.
+Model Evaluation
+Systematically assesses FM performance across accuracy, relevance, and safety. Bedrock
+provides built-in evaluation tools to compare models and track improvement from
+customisation efforts.
+
+4 · Security & Compliance
+IAM
+
+Fine-grained access control — restrict which models, actions, and data
+sources each role can access.
+
+Encryption
+
+Data encrypted at rest (AWS KMS) and in transit (TLS). Your own KMS
+keys supported.
+
+VPC
+
+/
+
+Private endpoints keep all traffic within your network — no public internet
+
+PrivateLink
+
+exposure.
+
+CloudTrail
+
+Full API activity audit logs for every Bedrock interaction.
+
+Compliance
+
+Meets AWS compliance programs (HIPAA, SOC, ISO, PCI-DSS).
+Monitored via AWS Artifact.
+
+■ Healthcare Example: A healthcare org processes patient data in a private subnet,
+connects to Bedrock via VPC endpoints, uses IAM roles for model access, keeps all data
+encrypted, and uses CloudTrail for compliance audit trails.
+
+5 · Governance & Responsible AI
+Bedrock provides control mechanisms for managing AI model usage, data handling, and
+compliance requirements:
+• Model access restrictions and prompt validation rules
+• Response filters and customisable Guardrails (content filtering, PII redaction, topic
+denial)
+• Usage quotas per team / department
+• Monitoring via Amazon CloudWatch metrics and CloudTrail logs
+■ Finance Example: A financial services firm configures guardrails to prevent discussion of
+unauthorised products, filters sensitive data from responses, and maintains full audit logs —
+with per-department API quotas.
+
+Model evaluation features let you assess accuracy, relevance, and safety metrics —
+enabling informed model selection and ongoing improvement measurement.
+
+6 · Practical Business Applications
+Content
+
+Create marketing copy, product descriptions, reports, and emails
+
+Generation
+
+at scale.
+
+Customer Service
+
+Intelligent chatbots with context-aware responses grounded in
+your knowledge base.
+
+Data Analysis
+
+Summarise documents, extract insights, and generate narratives
+from structured data.
+
+Product
+
+Generate code, write tests, and provide developer assistance.
+
+Development
+Knowledge
+
+Enterprise search, Q&A; systems, and internal knowledge base
+
+Management
+
+assistants.
+
+7 · Why Choose Amazon Bedrock?
+Single Unified API: One interface for all models — no per-provider SDKs or contracts.
+Model Choice: Pick the best model per task; swap without rewriting your application.
+No Infrastructure: Fully serverless — auto-scales, no cluster management.
+Customisation: Fine-tuning and RAG without deep ML expertise.
+Built-in Safety: Content filters, guardrails, and evaluation out of the box.
+Pay-as-you-go: Costs aligned with actual usage — no idle capacity charges.
+
+Amazon Bedrock · aws.amazon.com/bedrock · Document reformatted for readability · April 2026
+
+

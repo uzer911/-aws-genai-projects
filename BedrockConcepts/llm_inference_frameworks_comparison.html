@@ -1,0 +1,610 @@
+
+<!-- saved from url=(0079)file:///Users/cloudageglobal/Downloads/llm_inference_frameworks_comparison.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); color: var(--color-text-primary); }
+.wrap { padding: 1rem 0 2rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+.pill { font-size: 12px; padding: 5px 12px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); cursor: pointer; transition: all 0.15s; }
+.pill.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.15s; }
+.card:hover { border-color: var(--color-border-secondary); }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-name { font-size: 15px; font-weight: 500; }
+.card-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+.tag-hw { background: #E6F1FB; color: #0C447C; }
+.tag-os { background: #EAF3DE; color: #27500A; }
+.tag-scope { background: #EEEDFE; color: #3C3489; }
+.tag-cloud { background: #FAEEDA; color: #633806; }
+.stars { display: flex; gap: 2px; align-items: center; }
+.star-bar { height: 5px; border-radius: 3px; background: var(--color-border-tertiary); flex: 1; overflow: hidden; }
+.star-fill { height: 100%; border-radius: 3px; }
+.fill-purple { background: #7F77DD; }
+.fill-teal { background: #1D9E75; }
+.fill-coral { background: #D85A30; }
+.fill-blue { background: #378ADD; }
+.fill-amber { background: #BA7517; }
+.metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 6px 8px; }
+.metric-label { font-size: 10px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric-val { font-size: 13px; font-weight: 500; margin-top: 2px; }
+.desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); }
+.perf-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.perf-label { color: var(--color-text-secondary); width: 70px; flex-shrink: 0; }
+.perf-bar-wrap { flex: 1; height: 5px; border-radius: 3px; background: var(--color-border-tertiary); overflow: hidden; }
+.perf-bar { height: 100%; border-radius: 3px; }
+.perf-note { font-size: 11px; color: var(--color-text-tertiary); width: 60px; text-align: right; flex-shrink: 0; }
+@media (prefers-color-scheme: dark) {
+  .tag-hw { background: #0C447C; color: #B5D4F4; }
+  .tag-os { background: #27500A; color: #C0DD97; }
+  .tag-scope { background: #3C3489; color: #CECBF6; }
+  .tag-cloud { background: #633806; color: #FAC775; }
+}
+</style>
+</head><body><h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">LLM inference framework comparison — vLLM, llama.cpp, TensorRT-LLM, SGLang, HuggingFace TGI, AWS Neuron, and more</h2>
+<div class="wrap">
+<div class="filters" id="filters">
+  <button class="pill active" data-filter="all">All</button>
+  <button class="pill" data-filter="gpu">NVIDIA GPU</button>
+  <button class="pill" data-filter="cpu">CPU / local</button>
+  <button class="pill" data-filter="cloud">Cloud / managed</button>
+  <button class="pill" data-filter="prod">Production serving</button>
+  <button class="pill" data-filter="oss">Open source</button>
+</div>
+<div class="grid" id="grid"><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">vLLM</div>
+          <div class="card-sub">vllm-project / community</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">NVIDIA GPU</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Production</span></div>
+      <div class="desc">The de-facto standard for GPU production serving. Introduced PagedAttention for near-zero KV cache waste. Excellent continuous batching and OpenAI-compatible API out of the box.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-purple" style="width:92%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-purple" style="width:80%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-purple" style="width:78%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">⬆⬆⬆ Very high</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">AWQ, GPTQ, FP8</div></div><div class="metric"><div class="metric-label">Multi-GPU</div><div class="metric-val">Tensor parallel</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: GPU servers, API backends, OpenAI drop-in</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">llama.cpp</div>
+          <div class="card-sub">ggerganov</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">CPU / Apple Silicon</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Local / edge</span></div>
+      <div class="desc">Pure C++ inference engine that runs quantized LLMs on CPUs, Apple Silicon, and consumer GPUs. GGUF format. The gateway drug for local AI. Extremely portable — runs on a Raspberry Pi.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-teal" style="width:42%"></div></div>
+            <span class="perf-note">Limited</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-teal" style="width:88%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-teal" style="width:85%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">Medium (CPU-bound)</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">Q2–Q8, IQ, FP16</div></div><div class="metric"><div class="metric-label">Multi-GPU</div><div class="metric-val">Split layers</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: laptops, edge, Apple Silicon, zero-GPU setups</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">TensorRT-LLM</div>
+          <div class="card-sub">NVIDIA</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">NVIDIA GPU</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Production</span></div>
+      <div class="desc">NVIDIA's high-performance engine that compiles models into CUDA-optimized TensorRT engines. Maximum throughput on NVIDIA hardware, but requires offline compilation per model/GPU. Tightly coupled to NVIDIA stack.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:98%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:38%"></div></div>
+            <span class="perf-note">Limited</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:40%"></div></div>
+            <span class="perf-note">Limited</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">⬆⬆⬆ Highest</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">INT4, INT8, FP8</div></div><div class="metric"><div class="metric-label">Multi-GPU</div><div class="metric-val">Tensor + pipeline</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: max throughput, H100/A100 clusters, NVIDIA ecosystem</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">SGLang</div>
+          <div class="card-sub">lm-sys / community</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">NVIDIA GPU</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Structured gen</span></div>
+      <div class="desc">Structured Generation Language runtime with RadixAttention for KV cache sharing across requests. Excels at multi-turn, structured output, and complex agentic workflows. Often beats vLLM on certain workloads.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-coral" style="width:90%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-coral" style="width:72%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-coral" style="width:88%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">⬆⬆⬆ High</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">AWQ, FP8, W8A8</div></div><div class="metric"><div class="metric-label">Multi-GPU</div><div class="metric-val">Tensor parallel</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: structured output, agents, KV-cache-heavy workloads</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">HuggingFace TGI</div>
+          <div class="card-sub">HuggingFace</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">NVIDIA GPU</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Production</span></div>
+      <div class="desc">Text Generation Inference — HuggingFace's production server. First-class HF Hub integration, supports many architectures. Continuous batching, token streaming, logprobs. The 'batteries-included' option for HF users.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-amber" style="width:75%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-amber" style="width:90%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-amber" style="width:82%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">High</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">GPTQ, AWQ, EXL2</div></div><div class="metric"><div class="metric-label">Multi-GPU</div><div class="metric-val">Tensor parallel</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: HuggingFace ecosystem users, quickest to deploy</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">AWS Neuron</div>
+          <div class="card-sub">Amazon Web Services</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-cloud">AWS silicon</span><span class="badge tag-scope">Cloud / managed</span></div>
+      <div class="desc">SDK for running models on AWS Trainium (training) and Inferentia2 (inference) chips. Low-cost/high-throughput inference if you're already on AWS. Requires model compilation to Neuron IR. Limited model support vs NVIDIA ecosystem.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:80%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:45%"></div></div>
+            <span class="perf-note">Fair</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:35%"></div></div>
+            <span class="perf-note">Limited</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">High (on-chip)</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">INT8, FP16, BF16</div></div><div class="metric"><div class="metric-label">Multi-chip</div><div class="metric-val">NeuronCore groups</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: AWS-native shops, cost-optimized Inferentia2 deployments</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">Ollama</div>
+          <div class="card-sub">Ollama</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">CPU / Apple Silicon</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Local / dev</span></div>
+      <div class="desc">Wraps llama.cpp into a polished, macOS/Linux/Windows app with a model registry. One command to pull and run any model. The easiest local LLM experience by far — but not designed for high-throughput production.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-teal" style="width:40%"></div></div>
+            <span class="perf-note">Limited</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-teal" style="width:98%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-teal" style="width:55%"></div></div>
+            <span class="perf-note">Fair</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">Medium</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">GGUF (via llama.cpp)</div></div><div class="metric"><div class="metric-label">Multi-GPU</div><div class="metric-val">Partial</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: developers, local prototyping, demos</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">MLC-LLM</div>
+          <div class="card-sub">mlc-ai</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">Multi-platform</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Mobile / edge</span></div>
+      <div class="desc">Machine Learning Compilation for LLMs — compiles models via Apache TVM to run on nearly anything: iOS, Android, WebGPU, Metal, CUDA, Vulkan. Unique cross-platform reach. Production-quality on mobile.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-coral" style="width:60%"></div></div>
+            <span class="perf-note">Fair</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-coral" style="width:55%"></div></div>
+            <span class="perf-note">Fair</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-coral" style="width:95%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">Good (compiled)</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">Q3–Q8, FP16</div></div><div class="metric"><div class="metric-label">Mobile</div><div class="metric-val">iOS + Android</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: mobile apps, WebGPU, cross-platform edge deployment</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">ExLlamaV2</div>
+          <div class="card-sub">turboderp</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">NVIDIA GPU</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Local / enthusiast</span></div>
+      <div class="desc">Hand-optimized CUDA kernels for EXL2 quantization. Often the fastest per-token latency on consumer NVIDIA GPUs for single/small-batch use. Powers TabbyAPI and many private setups. Less focused on batching.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-purple" style="width:70%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-purple" style="width:60%"></div></div>
+            <span class="perf-note">Fair</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-purple" style="width:62%"></div></div>
+            <span class="perf-note">Fair</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">High single-user</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">EXL2, Q4, Q8</div></div><div class="metric"><div class="metric-label">Multi-GPU</div><div class="metric-val">Layer split</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: consumer GPUs, single-user setups, EXL2 models</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">NVIDIA Triton</div>
+          <div class="card-sub">NVIDIA</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">NVIDIA GPU</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Infra / serving</span></div>
+      <div class="desc">General-purpose inference serving platform — not LLM-specific. Sits in front of TensorRT-LLM, vLLM, or other backends. Handles model ensembles, GRPC/HTTP, dynamic batching, multi-model serving at datacenter scale.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:85%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:42%"></div></div>
+            <span class="perf-note">Limited</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:92%"></div></div>
+            <span class="perf-note">Excellent</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">Backend-dependent</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">Via backend</div></div><div class="metric"><div class="metric-label">Ensembles</div><div class="metric-val">Yes</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: multi-model serving, MLOps pipelines, datacenter infra</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">LightLLM</div>
+          <div class="card-sub">ModelTC</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">NVIDIA GPU</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">Production</span></div>
+      <div class="desc">Lightweight, efficient inference server from ModelTC with token attention (similar to PagedAttention). Designed for high-concurrency scenarios. Less community adoption than vLLM but competitive on throughput benchmarks.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-amber" style="width:80%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-amber" style="width:60%"></div></div>
+            <span class="perf-note">Fair</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-amber" style="width:60%"></div></div>
+            <span class="perf-note">Fair</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">High</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">INT8, FP16</div></div><div class="metric"><div class="metric-label">Multi-GPU</div><div class="metric-val">Tensor parallel</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: high-concurrency, latency-sensitive GPU deployments</div>
+    </div><div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-name">DeepSpeed-FastGen</div>
+          <div class="card-sub">Microsoft</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge tag-hw">NVIDIA GPU</span><span class="badge tag-os">Open source</span><span class="badge tag-scope">MS ecosystem</span></div>
+      <div class="desc">MII + DeepSpeed-FastGen combines DeepSpeed's split-fused attention with dynamic SplitFuse scheduling. Pairs naturally with Azure and ONNX Runtime. Good for very long contexts and large model parallelism.</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        
+          <div class="perf-row">
+            <span class="perf-label">Throughput</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:78%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Ease of use</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:55%"></div></div>
+            <span class="perf-note">Fair</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Flexibility</span>
+            <div class="perf-bar-wrap"><div class="perf-bar fill-blue" style="width:70%"></div></div>
+            <span class="perf-note">Good</span>
+          </div>
+      </div>
+      <div class="metrics"><div class="metric"><div class="metric-label">Throughput</div><div class="metric-val">High</div></div><div class="metric"><div class="metric-label">Quantization</div><div class="metric-val">INT8, FP16, ZeRO</div></div><div class="metric"><div class="metric-label">Multi-GPU</div><div class="metric-val">ZeRO parallelism</div></div></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">Best for: Azure ecosystem, large model parallelism, long contexts</div>
+    </div></div>
+</div>
+
+<script>
+const frameworks = [
+  {
+    name: "vLLM",
+    org: "vllm-project / community",
+    desc: "The de-facto standard for GPU production serving. Introduced PagedAttention for near-zero KV cache waste. Excellent continuous batching and OpenAI-compatible API out of the box.",
+    hw: ["NVIDIA GPU", "AMD GPU"],
+    scope: "Production serving",
+    tags: ["gpu", "prod", "oss"],
+    badges: [{ label: "NVIDIA GPU", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Production", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "⬆⬆⬆ Very high" }, { l: "Quantization", v: "AWQ, GPTQ, FP8" }, { l: "Multi-GPU", v: "Tensor parallel" }],
+    bars: [{ label: "Throughput", w: 92, color: "fill-purple" }, { label: "Ease of use", w: 80, color: "fill-purple" }, { label: "Flexibility", w: 78, color: "fill-purple" }],
+    best: "Best for: GPU servers, API backends, OpenAI drop-in"
+  },
+  {
+    name: "llama.cpp",
+    org: "ggerganov",
+    desc: "Pure C++ inference engine that runs quantized LLMs on CPUs, Apple Silicon, and consumer GPUs. GGUF format. The gateway drug for local AI. Extremely portable — runs on a Raspberry Pi.",
+    hw: ["CPU", "Apple Silicon", "CUDA", "Vulkan"],
+    scope: "Local / edge",
+    tags: ["cpu", "oss"],
+    badges: [{ label: "CPU / Apple Silicon", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Local / edge", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "Medium (CPU-bound)" }, { l: "Quantization", v: "Q2–Q8, IQ, FP16" }, { l: "Multi-GPU", v: "Split layers" }],
+    bars: [{ label: "Throughput", w: 42, color: "fill-teal" }, { label: "Ease of use", w: 88, color: "fill-teal" }, { label: "Flexibility", w: 85, color: "fill-teal" }],
+    best: "Best for: laptops, edge, Apple Silicon, zero-GPU setups"
+  },
+  {
+    name: "TensorRT-LLM",
+    org: "NVIDIA",
+    desc: "NVIDIA's high-performance engine that compiles models into CUDA-optimized TensorRT engines. Maximum throughput on NVIDIA hardware, but requires offline compilation per model/GPU. Tightly coupled to NVIDIA stack.",
+    hw: ["NVIDIA GPU only"],
+    scope: "Production serving",
+    tags: ["gpu", "prod", "cloud"],
+    badges: [{ label: "NVIDIA GPU", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Production", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "⬆⬆⬆ Highest" }, { l: "Quantization", v: "INT4, INT8, FP8" }, { l: "Multi-GPU", v: "Tensor + pipeline" }],
+    bars: [{ label: "Throughput", w: 98, color: "fill-blue" }, { label: "Ease of use", w: 38, color: "fill-blue" }, { label: "Flexibility", w: 40, color: "fill-blue" }],
+    best: "Best for: max throughput, H100/A100 clusters, NVIDIA ecosystem"
+  },
+  {
+    name: "SGLang",
+    org: "lm-sys / community",
+    desc: "Structured Generation Language runtime with RadixAttention for KV cache sharing across requests. Excels at multi-turn, structured output, and complex agentic workflows. Often beats vLLM on certain workloads.",
+    hw: ["NVIDIA GPU", "AMD GPU"],
+    scope: "Production serving",
+    tags: ["gpu", "prod", "oss"],
+    badges: [{ label: "NVIDIA GPU", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Structured gen", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "⬆⬆⬆ High" }, { l: "Quantization", v: "AWQ, FP8, W8A8" }, { l: "Multi-GPU", v: "Tensor parallel" }],
+    bars: [{ label: "Throughput", w: 90, color: "fill-coral" }, { label: "Ease of use", w: 72, color: "fill-coral" }, { label: "Flexibility", w: 88, color: "fill-coral" }],
+    best: "Best for: structured output, agents, KV-cache-heavy workloads"
+  },
+  {
+    name: "HuggingFace TGI",
+    org: "HuggingFace",
+    desc: "Text Generation Inference — HuggingFace's production server. First-class HF Hub integration, supports many architectures. Continuous batching, token streaming, logprobs. The 'batteries-included' option for HF users.",
+    hw: ["NVIDIA GPU", "CPU", "Gaudi"],
+    scope: "Production serving",
+    tags: ["gpu", "prod", "oss", "cloud"],
+    badges: [{ label: "NVIDIA GPU", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Production", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "High" }, { l: "Quantization", v: "GPTQ, AWQ, EXL2" }, { l: "Multi-GPU", v: "Tensor parallel" }],
+    bars: [{ label: "Throughput", w: 75, color: "fill-amber" }, { label: "Ease of use", w: 90, color: "fill-amber" }, { label: "Flexibility", w: 82, color: "fill-amber" }],
+    best: "Best for: HuggingFace ecosystem users, quickest to deploy"
+  },
+  {
+    name: "AWS Neuron",
+    org: "Amazon Web Services",
+    desc: "SDK for running models on AWS Trainium (training) and Inferentia2 (inference) chips. Low-cost/high-throughput inference if you're already on AWS. Requires model compilation to Neuron IR. Limited model support vs NVIDIA ecosystem.",
+    hw: ["AWS Inferentia2", "AWS Trainium"],
+    scope: "Cloud / managed",
+    tags: ["cloud"],
+    badges: [{ label: "AWS silicon", cls: "tag-cloud" }, { label: "Cloud / managed", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "High (on-chip)" }, { l: "Quantization", v: "INT8, FP16, BF16" }, { l: "Multi-chip", v: "NeuronCore groups" }],
+    bars: [{ label: "Throughput", w: 80, color: "fill-blue" }, { label: "Ease of use", w: 45, color: "fill-blue" }, { label: "Flexibility", w: 35, color: "fill-blue" }],
+    best: "Best for: AWS-native shops, cost-optimized Inferentia2 deployments"
+  },
+  {
+    name: "Ollama",
+    org: "Ollama",
+    desc: "Wraps llama.cpp into a polished, macOS/Linux/Windows app with a model registry. One command to pull and run any model. The easiest local LLM experience by far — but not designed for high-throughput production.",
+    hw: ["CPU", "Apple Silicon", "CUDA"],
+    scope: "Local / dev",
+    tags: ["cpu", "oss"],
+    badges: [{ label: "CPU / Apple Silicon", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Local / dev", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "Medium" }, { l: "Quantization", v: "GGUF (via llama.cpp)" }, { l: "Multi-GPU", v: "Partial" }],
+    bars: [{ label: "Throughput", w: 40, color: "fill-teal" }, { label: "Ease of use", w: 98, color: "fill-teal" }, { label: "Flexibility", w: 55, color: "fill-teal" }],
+    best: "Best for: developers, local prototyping, demos"
+  },
+  {
+    name: "MLC-LLM",
+    org: "mlc-ai",
+    desc: "Machine Learning Compilation for LLMs — compiles models via Apache TVM to run on nearly anything: iOS, Android, WebGPU, Metal, CUDA, Vulkan. Unique cross-platform reach. Production-quality on mobile.",
+    hw: ["iOS", "Android", "WebGPU", "CUDA", "Metal"],
+    scope: "Edge / mobile",
+    tags: ["cpu", "oss"],
+    badges: [{ label: "Multi-platform", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Mobile / edge", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "Good (compiled)" }, { l: "Quantization", v: "Q3–Q8, FP16" }, { l: "Mobile", v: "iOS + Android" }],
+    bars: [{ label: "Throughput", w: 60, color: "fill-coral" }, { label: "Ease of use", w: 55, color: "fill-coral" }, { label: "Flexibility", w: 95, color: "fill-coral" }],
+    best: "Best for: mobile apps, WebGPU, cross-platform edge deployment"
+  },
+  {
+    name: "ExLlamaV2",
+    org: "turboderp",
+    desc: "Hand-optimized CUDA kernels for EXL2 quantization. Often the fastest per-token latency on consumer NVIDIA GPUs for single/small-batch use. Powers TabbyAPI and many private setups. Less focused on batching.",
+    hw: ["NVIDIA GPU"],
+    scope: "Local / enthusiast",
+    tags: ["gpu", "oss"],
+    badges: [{ label: "NVIDIA GPU", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Local / enthusiast", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "High single-user" }, { l: "Quantization", v: "EXL2, Q4, Q8" }, { l: "Multi-GPU", v: "Layer split" }],
+    bars: [{ label: "Throughput", w: 70, color: "fill-purple" }, { label: "Ease of use", w: 60, color: "fill-purple" }, { label: "Flexibility", w: 62, color: "fill-purple" }],
+    best: "Best for: consumer GPUs, single-user setups, EXL2 models"
+  },
+  {
+    name: "NVIDIA Triton",
+    org: "NVIDIA",
+    desc: "General-purpose inference serving platform — not LLM-specific. Sits in front of TensorRT-LLM, vLLM, or other backends. Handles model ensembles, GRPC/HTTP, dynamic batching, multi-model serving at datacenter scale.",
+    hw: ["NVIDIA GPU", "CPU"],
+    scope: "Infra layer / datacenter",
+    tags: ["gpu", "prod", "cloud"],
+    badges: [{ label: "NVIDIA GPU", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Infra / serving", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "Backend-dependent" }, { l: "Quantization", v: "Via backend" }, { l: "Ensembles", v: "Yes" }],
+    bars: [{ label: "Throughput", w: 85, color: "fill-blue" }, { label: "Ease of use", w: 42, color: "fill-blue" }, { label: "Flexibility", w: 92, color: "fill-blue" }],
+    best: "Best for: multi-model serving, MLOps pipelines, datacenter infra"
+  },
+  {
+    name: "LightLLM",
+    org: "ModelTC",
+    desc: "Lightweight, efficient inference server from ModelTC with token attention (similar to PagedAttention). Designed for high-concurrency scenarios. Less community adoption than vLLM but competitive on throughput benchmarks.",
+    hw: ["NVIDIA GPU"],
+    scope: "Production serving",
+    tags: ["gpu", "prod", "oss"],
+    badges: [{ label: "NVIDIA GPU", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "Production", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "High" }, { l: "Quantization", v: "INT8, FP16" }, { l: "Multi-GPU", v: "Tensor parallel" }],
+    bars: [{ label: "Throughput", w: 80, color: "fill-amber" }, { label: "Ease of use", w: 60, color: "fill-amber" }, { label: "Flexibility", w: 60, color: "fill-amber" }],
+    best: "Best for: high-concurrency, latency-sensitive GPU deployments"
+  },
+  {
+    name: "DeepSpeed-FastGen",
+    org: "Microsoft",
+    desc: "MII + DeepSpeed-FastGen combines DeepSpeed's split-fused attention with dynamic SplitFuse scheduling. Pairs naturally with Azure and ONNX Runtime. Good for very long contexts and large model parallelism.",
+    hw: ["NVIDIA GPU", "CPU"],
+    scope: "Production / research",
+    tags: ["gpu", "prod", "oss", "cloud"],
+    badges: [{ label: "NVIDIA GPU", cls: "tag-hw" }, { label: "Open source", cls: "tag-os" }, { label: "MS ecosystem", cls: "tag-scope" }],
+    metrics: [{ l: "Throughput", v: "High" }, { l: "Quantization", v: "INT8, FP16, ZeRO" }, { l: "Multi-GPU", v: "ZeRO parallelism" }],
+    bars: [{ label: "Throughput", w: 78, color: "fill-blue" }, { label: "Ease of use", w: 55, color: "fill-blue" }, { label: "Flexibility", w: 70, color: "fill-blue" }],
+    best: "Best for: Azure ecosystem, large model parallelism, long contexts"
+  },
+];
+
+function renderCards(filter) {
+  const grid = document.getElementById('grid');
+  const visible = filter === 'all' ? frameworks : frameworks.filter(f => f.tags.includes(filter));
+  grid.innerHTML = '';
+  visible.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-head">
+        <div>
+          <div class="card-name">${f.name}</div>
+          <div class="card-sub">${f.org}</div>
+        </div>
+      </div>
+      <div class="badges">${f.badges.map(b => `<span class="badge ${b.cls}">${b.label}</span>`).join('')}</div>
+      <div class="desc">${f.desc}</div>
+      <hr class="divider">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        ${f.bars.map(b => `
+          <div class="perf-row">
+            <span class="perf-label">${b.label}</span>
+            <div class="perf-bar-wrap"><div class="perf-bar ${b.color}" style="width:${b.w}%"></div></div>
+            <span class="perf-note">${b.w >= 85 ? 'Excellent' : b.w >= 65 ? 'Good' : b.w >= 45 ? 'Fair' : 'Limited'}</span>
+          </div>`).join('')}
+      </div>
+      <div class="metrics">${f.metrics.map(m => `<div class="metric"><div class="metric-label">${m.l}</div><div class="metric-val">${m.v}</div></div>`).join('')}</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);font-style:italic;">${f.best}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  if (!e.target.dataset.filter) return;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  renderCards(e.target.dataset.filter);
+});
+
+renderCards('all');
+</script>
+</body></html>

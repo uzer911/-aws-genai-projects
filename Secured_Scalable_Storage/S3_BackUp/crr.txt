@@ -1,0 +1,1 @@
+Sample file uploaded prior to enabling Cross-Region Replication.
